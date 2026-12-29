@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dhmeirmjgxag6"]
+
+[ext_resource type="Texture2D" uid="uid://dx86klbafc5sk" path="res://textures/Roofing Tiles 013 A/RoofingTiles013A_2K-JPG_Color.jpg" id="1_h0dv7"]
+[ext_resource type="Texture2D" uid="uid://c0bhcfxpfajq6" path="res://textures/Roofing Tiles 013 A/RoofingTiles013A_2K-JPG_AmbientOcclusion.jpg" id="2_f5lc5"]
+[ext_resource type="Texture2D" uid="uid://d2pm8avsra4cl" path="res://textures/Roofing Tiles 013 A/RoofingTiles013A_2K-JPG_Displacement.jpg" id="3_hwhaw"]
+[ext_resource type="Texture2D" uid="uid://dima52stesiy5" path="res://textures/Roofing Tiles 013 A/RoofingTiles013A_2K-JPG_NormalGL.jpg" id="4_52a2a"]
+[ext_resource type="Texture2D" uid="uid://di3ew8ontg8n0" path="res://textures/Roofing Tiles 013 A/RoofingTiles013A_2K-JPG_Roughness.jpg" id="5_6kucw"]
+
+[resource]
+albedo_texture = ExtResource("1_h0dv7")
+roughness_texture = ExtResource("5_6kucw")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("4_52a2a")
+ao_enabled = true
+ao_texture = ExtResource("2_f5lc5")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("3_hwhaw")
+uv1_scale = Vector3(0.27, 0.27, 0.27)
+uv1_triplanar = true

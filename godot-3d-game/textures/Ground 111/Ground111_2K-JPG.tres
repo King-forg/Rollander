@@ -1,0 +1,37 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://da1377nwpsvyf"]
+
+[ext_resource type="Texture2D" uid="uid://c75o0o7jwgcgs" path="res://textures/Ground 111/Ground111_2K-JPG_AmbientOcclusion.jpg" id="AmbientOcclusion"]
+[ext_resource type="Texture2D" uid="uid://ba2ig03miieg4" path="res://textures/Ground 111/Ground111_2K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://dqoo24utmm5a5" path="res://textures/Ground 111/Ground111_2K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://bcycyp8xhnewv" path="res://textures/Ground 111/Ground111_2K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://dxrp6ljpd8s3a" path="res://textures/Ground 111/Ground111_2K-JPG_Roughness.jpg" id="Roughness"]
+
+[sub_resource type="Gradient" id="Gradient_7lkuo"]
+colors = PackedColorArray(0.6, 0.6, 0.6, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nx4o5"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qe1ie"]
+noise = SubResource("FastNoiseLite_nx4o5")
+color_ramp = SubResource("Gradient_7lkuo")
+seamless = true
+
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("Displacement")
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = SubResource("NoiseTexture2D_qe1ie")
+uv1_scale = Vector3(0.82, 0.82, 0.82)
+uv1_triplanar = true
+uv1_world_triplanar = true
+grow_amount = 2.065

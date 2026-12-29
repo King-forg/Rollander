@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dtrxcma5aemrd"]
+
+[ext_resource type="Script" uid="uid://4modbg7mm8so" path="res://textures/Complete/mirror.gd" id="1_mylj2"]
+[ext_resource type="Shader" uid="uid://chaxle65tw5i4" path="res://textures/Roofing Tiles 013 A/mirror.gdshader" id="2_5iun5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nqi14"]
+size = Vector2(4, 11)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pahlh"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7vnwo"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_5iun5")
+shader_parameter/tex = SubResource("ViewportTexture_pahlh")
+
+[node name="Mirror" type="Node3D" unique_id=910377879]
+script = ExtResource("1_mylj2")
+
+[node name="Quad" type="MeshInstance3D" parent="." unique_id=1759696223]
+mesh = SubResource("PlaneMesh_nqi14")
+surface_material_override/0 = SubResource("ShaderMaterial_7vnwo")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2143515495]
+unique_name_in_owner = true
+size = Vector2i(550, 200)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1525780344]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 3.1786506e-08, 0, 1, 0, -3.1786506e-08, 0, -1, 0, 0, 0)
+projection = 2

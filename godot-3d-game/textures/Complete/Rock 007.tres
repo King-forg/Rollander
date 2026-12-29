@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cbppcrwjopblc"]
+
+[ext_resource type="Texture2D" uid="uid://d3olj8cvvys40" path="res://textures/Rock 007/Rock007_2K-JPG_Color.jpg" id="1_4tpfb"]
+[ext_resource type="Texture2D" uid="uid://d0q2crv161abj" path="res://textures/Rock 007/Rock007_2K-JPG_Displacement.jpg" id="2_wxca0"]
+[ext_resource type="Texture2D" uid="uid://c8huj3ap12fbl" path="res://textures/Rock 007/Rock007_2K-JPG_NormalGL.jpg" id="3_i6gps"]
+[ext_resource type="Texture2D" uid="uid://dbjq6r6vietcp" path="res://textures/Rock 007/Rock007_2K-JPG_Roughness.jpg" id="4_ejro3"]
+
+[resource]
+albedo_texture = ExtResource("1_4tpfb")
+roughness_texture = ExtResource("4_ejro3")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("3_i6gps")
+ao_enabled = true
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("2_wxca0")
+uv1_scale = Vector3(1.215, 1.215, 1.215)
+uv1_triplanar = true

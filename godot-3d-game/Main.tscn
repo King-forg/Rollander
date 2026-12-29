@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bw3b8rtr3uv7y"]
+
+[ext_resource type="Material" uid="uid://bx4app13aohii" path="res://textures/Complete/Paving Stones 152.tres" id="1_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://3ehl4a662a71" path="res://player.tscn" id="1_glv2v"]
+[ext_resource type="Material" uid="uid://da1377nwpsvyf" path="res://textures/Ground 111/Ground111_2K-JPG.tres" id="1_uu6xs"]
+[ext_resource type="Material" uid="uid://cbppcrwjopblc" path="res://textures/Complete/Rock 007.tres" id="2_lgr22"]
+[ext_resource type="Material" uid="uid://dhmeirmjgxag6" path="res://textures/Complete/Roofing Tiles 013 A.tres" id="2_trn2v"]
+[ext_resource type="PackedScene" uid="uid://dtrxcma5aemrd" path="res://textures/Complete/mirror.tscn" id="3_03owx"]
+[ext_resource type="Material" uid="uid://cjj608jmihkok" path="res://textures/Complete/Metal 034.tres" id="3_trn2v"]
+[ext_resource type="Material" uid="uid://cxsujjia3vplw" path="res://textures/Complete/Ground 111 - Shaded.tres" id="5_03owx"]
+[ext_resource type="Script" uid="uid://xjjmryc8d6xd" path="res://fps.gd" id="7_lgr22"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rxg2q"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+energy_multiplier = 0.5
+
+[sub_resource type="Sky" id="Sky_glv2v"]
+sky_material = SubResource("ProceduralSkyMaterial_rxg2q")
+
+[sub_resource type="Environment" id="Environment_uu6xs"]
+background_mode = 2
+sky = SubResource("Sky_glv2v")
+glow_enabled = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_nqi14"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqi14"]
+font_color = Color(0, 1, 0, 1)
+outline_size = 36
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node3D" unique_id=2125096913]
+
+[node name="Sky" type="WorldEnvironment" parent="." unique_id=824060101]
+environment = SubResource("Environment_uu6xs")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=550850497]
+transform = Transform3D(-0.48785946, 0.31992704, -0.8121822, 0, 0.9304176, 0.3665012, 0.8729222, 0.17880109, -0.45391303, 0, 0, 0)
+light_color = Color(0.9881665, 0.8830589, 0.7919529, 1)
+light_energy = 2.25
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Room1" type="CSGCombiner3D" parent="." unique_id=44560187]
+use_collision = true
+
+[node name="Ceiling" type="CSGCombiner3D" parent="Room1" unique_id=1643332469]
+
+[node name="Wall5" type="CSGBox3D" parent="Room1/Ceiling" unique_id=1244377670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.05, 0.2999997)
+size = Vector3(12.2, 0.5, 8.8)
+material = ExtResource("1_3dxm6")
+
+[node name="Wall6" type="CSGBox3D" parent="Room1/Ceiling" unique_id=513815617]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 6.345096, 2.7673395)
+size = Vector3(12.5, 0.2, 5.7000003)
+material = ExtResource("2_trn2v")
+
+[node name="Wall8" type="CSGBox3D" parent="Room1/Ceiling" unique_id=1061547448]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 6.345096, -2.1826608)
+size = Vector3(12.5, 0.2, 5.7000003)
+material = ExtResource("2_trn2v")
+
+[node name="Wall9" type="CSGBox3D" parent="Room1/Ceiling" unique_id=1967924934]
+transform = Transform3D(1, 0, 0, 0, 1, 1.4901155e-10, 0, -7.450581e-09, 0.019999992, 0, 7.752448, 0.29021448)
+size = Vector3(12.5, 0.2, 5.7000003)
+material = ExtResource("2_trn2v")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Room1/Ceiling" unique_id=207021600]
+transform = Transform3D(-3.846602e-07, 0, 0.20000006, 0, 2.42, 0, -8.8, 0, -8.742281e-09, 6, 6.5, 0.29)
+mesh = SubResource("PrismMesh_nqi14")
+material = ExtResource("1_3dxm6")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="Room1/Ceiling" unique_id=213096655]
+transform = Transform3D(-3.846602e-07, 0, 0.20000006, 0, 2.42, 0, -8.8, 0, -8.742281e-09, -6.0000005, 6.5, 0.29)
+mesh = SubResource("PrismMesh_nqi14")
+material = ExtResource("1_3dxm6")
+
+[node name="Walls" type="CSGCombiner3D" parent="Room1" unique_id=1089658957]
+use_collision = true
+
+[node name="Wall" type="CSGBox3D" parent="Room1/Walls" unique_id=625557086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 2.65, 0.3000003)
+use_collision = true
+size = Vector3(0.5, 4.3, 8.8)
+material = ExtResource("1_3dxm6")
+
+[node name="Doorway" type="CSGCylinder3D" parent="Room1/Walls/Wall" unique_id=734008324]
+transform = Transform3D(-2.1855695e-07, -0.9999998, 0, 5, -4.371138e-08, 0, 0, 0, 2, -4.7683716e-07, -3.2, 0)
+operation = 2
+radius = 1.04
+height = 0.6
+sides = 64
+material = ExtResource("1_3dxm6")
+
+[node name="Wall2" type="CSGBox3D" parent="Room1/Walls" unique_id=235467749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, 4.45)
+size = Vector3(11.2, 4.3, 0.5)
+material = ExtResource("1_3dxm6")
+
+[node name="Wall4" type="CSGBox3D" parent="Room1/Walls" unique_id=633515786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 2.65, 0.2999997)
+size = Vector3(0.5, 4.3, 8.8)
+material = ExtResource("1_3dxm6")
+
+[node name="Wall3" type="CSGBox3D" parent="Room1/Walls" unique_id=1338440746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.65, -3.8500004)
+size = Vector3(11.2, 4.3, 0.5)
+material = ExtResource("1_3dxm6")
+
+[node name="Mirror" parent="Room1/Walls" unique_id=910377879 instance=ExtResource("3_03owx")]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 2.6, -4.11)
+size = Vector2(4, 11)
+
+[node name="Blocks" type="CSGCombiner3D" parent="Room1" unique_id=133099828]
+use_collision = true
+
+[node name="Block" type="CSGBox3D" parent="Room1/Blocks" unique_id=1186669190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30000055, 1.6, -2.7000003)
+size = Vector3(2, 2.2, 1.8000001)
+material = ExtResource("2_lgr22")
+
+[node name="Block2" type="CSGBox3D" parent="Room1/Blocks/Block" unique_id=751114828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.5, 0)
+size = Vector3(2.4, 1.2, 1.8000001)
+material = ExtResource("3_trn2v")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Room1" unique_id=2111543170]
+size = Vector3(10, 10, 10)
+enable_shadows = true
+
+[node name="Floors" type="CSGCombiner3D" parent="." unique_id=224995838]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="Floors" unique_id=1500163346]
+material_override = ExtResource("1_uu6xs")
+use_collision = true
+size = Vector3(835.5, 1, 454.1)
+material = ExtResource("5_03owx")
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="Floors" unique_id=1122680493]
+transform = Transform3D(-3.4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+update_mode = 1
+size = Vector3(600, 10, 300)
+enable_shadows = true
+
+[node name="Player" parent="." unique_id=582029783 instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1777190449]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=775710439]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "FPS: 30000000000000000"
+label_settings = SubResource("LabelSettings_nqi14")
+script = ExtResource("7_lgr22")
