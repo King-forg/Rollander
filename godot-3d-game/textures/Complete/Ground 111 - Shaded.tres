@@ -21,3 +21,7 @@ shader_parameter/noise_tex = SubResource("NoiseTexture2D_mtchw")
 shader_parameter/tile_scale = 0.8
 shader_parameter/noise_scale = 0.05
 shader_parameter/patch_strength = 0.3
+shader_parameter/macro_tint_strength = 0.25
+shader_parameter/macro_tint_color = Color(0.45, 0.42, 0.35, 1)
+shader_parameter/ao_light_affect = 0.5
+shader_parameter/height_scale = 0.1

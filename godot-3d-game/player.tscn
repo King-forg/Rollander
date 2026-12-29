@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b3mbdhk15151x" path="res://ballplayerroll.gd" id="1_onrkg"]
 [ext_resource type="Material" uid="uid://cbppcrwjopblc" path="res://textures/Complete/Rock 007.tres" id="2_onrkg"]
+[ext_resource type="Material" uid="uid://bx4app13aohii" path="res://textures/Complete/Paving Stones 152.tres" id="3_hqtel"]
+[ext_resource type="Material" uid="uid://cjj608jmihkok" path="res://textures/Complete/Metal 034.tres" id="4_sweqy"]
+[ext_resource type="Script" uid="uid://c6y0kjvijk8sq" path="res://scrollspring.gd" id="5_sweqy"]
+[ext_resource type="AudioStream" uid="uid://daummjh2sf5po" path="res://sfx/rock.mp3" id="6_1jxqw"]
+[ext_resource type="Script" uid="uid://bnjts4sf47fwl" path="res://hit_sfx.gd" id="6_2hs0m"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g3erh"]
 height = 2.5
@@ -30,11 +35,20 @@ material_override = ExtResource("2_onrkg")
 mesh = SubResource("SphereMesh_nqi14")
 
 [node name="Head" type="CSGMesh3D" parent="." unique_id=1206388434]
+unique_name_in_owner = true
 transform = Transform3D(0.72, 0, 0, 0, 0.693, 0, 0, 0, 0.7260001, 0, 2.2, 0)
 mesh = SubResource("SphereMesh_sh265")
+material = ExtResource("3_hqtel")
 
-[node name="Body" type="CSGMesh3D" parent="." unique_id=879590172]
-transform = Transform3D(0.92664, 0, 0, 0, 0.38808, 0, 0, 0, 0.94380003, 0, 1.5, 0)
+[node name="Body2" type="CSGMesh3D" parent="." unique_id=263587473]
+unique_name_in_owner = true
+transform = Transform3D(0.853, 0, 0, 0, 0.393, 0, 0, 0, 0.841, 0, 1.4, 0)
+mesh = SubResource("CylinderMesh_7qj2x")
+material = ExtResource("4_sweqy")
+
+[node name="Body" type="CSGMesh3D" parent="Body2" unique_id=879590172]
+transform = Transform3D(0.7, 0, 0, 0, 1.0000004, 0, 0, 0, 0.7000002, 0, 0, 0)
+operation = 2
 mesh = SubResource("CylinderMesh_7qj2x")
 material = SubResource("StandardMaterial3D_44j8r")
 
@@ -43,5 +57,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1592534638]
 spring_length = 5.0
+script = ExtResource("5_sweqy")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=2016935331]
+
+[node name="Hit SFX" type="AudioStreamPlayer3D" parent="." unique_id=781730272 node_paths=PackedStringArray("playernode")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+stream = ExtResource("6_1jxqw")
+script = ExtResource("6_2hs0m")
+playernode = NodePath("..")
