@@ -8,6 +8,11 @@ func _process(delta: float) -> void:
 	if playernode:
 		var velocity := playernode.get_real_velocity()
 		var speed := velocity.length()
-		if oldspeed - speed > 1:
+		var diff = oldspeed - speed
+		if diff > 1:
+			if diff > 10:
+				pitch_scale = 0.1
+			else:
+				pitch_scale = 0.7 - (diff - 1) * 0.1
 			play()
 		oldspeed = speed

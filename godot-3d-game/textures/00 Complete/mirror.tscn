@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dtrxcma5aemrd"]
 
-[ext_resource type="Script" uid="uid://4modbg7mm8so" path="res://textures/Complete/mirror.gd" id="1_mylj2"]
+[ext_resource type="Script" uid="uid://4modbg7mm8so" path="res://textures/00 Complete/mirror.gd" id="1_mylj2"]
 [ext_resource type="Shader" uid="uid://chaxle65tw5i4" path="res://textures/Roofing Tiles 013 A/mirror.gdshader" id="2_5iun5"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_nqi14"]

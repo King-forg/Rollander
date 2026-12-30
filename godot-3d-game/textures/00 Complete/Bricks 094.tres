@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hbl5ug6tq75l"]
+
+[ext_resource type="Texture2D" uid="uid://b35wufm6sku54" path="res://textures/Bricks 094/Bricks094_2K-JPG_Color.jpg" id="1_w3dkt"]
+[ext_resource type="Texture2D" uid="uid://dsnedldd25x5k" path="res://textures/Bricks 094/Bricks094_2K-JPG_AmbientOcclusion.jpg" id="2_e11yx"]
+[ext_resource type="Texture2D" uid="uid://dfrjn73vkafyk" path="res://textures/Bricks 094/Bricks094_2K-JPG_Displacement.jpg" id="3_q6tsx"]
+[ext_resource type="Texture2D" uid="uid://d2jmafmn0ebnd" path="res://textures/Bricks 094/Bricks094_2K-JPG_NormalGL.jpg" id="4_5pydw"]
+[ext_resource type="Texture2D" uid="uid://qyyu8kfoh43" path="res://textures/Bricks 094/Bricks094_2K-JPG_Roughness.jpg" id="5_jvqi4"]
+
+[resource]
+albedo_texture = ExtResource("1_w3dkt")
+roughness_texture = ExtResource("5_jvqi4")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("4_5pydw")
+ao_enabled = true
+ao_texture = ExtResource("2_e11yx")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("3_q6tsx")
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true

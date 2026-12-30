@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cxsujjia3vplw"]
 
-[ext_resource type="Shader" uid="uid://dul7v5agtv1j3" path="res://textures/Complete/generated.gdshader" id="1_r3j4p"]
+[ext_resource type="Shader" uid="uid://dul7v5agtv1j3" path="res://textures/00 Complete/generated.gdshader" id="1_r3j4p"]
 [ext_resource type="Texture2D" uid="uid://ba2ig03miieg4" path="res://textures/Ground 111/Ground111_2K-JPG_Color.jpg" id="2_8ysfp"]
 [ext_resource type="Texture2D" uid="uid://bcycyp8xhnewv" path="res://textures/Ground 111/Ground111_2K-JPG_NormalGL.jpg" id="3_dn4c7"]
 [ext_resource type="Texture2D" uid="uid://dxrp6ljpd8s3a" path="res://textures/Ground 111/Ground111_2K-JPG_Roughness.jpg" id="4_cuqc4"]

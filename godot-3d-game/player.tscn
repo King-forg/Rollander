@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://3ehl4a662a71"]
 
 [ext_resource type="Script" uid="uid://b3mbdhk15151x" path="res://ballplayerroll.gd" id="1_onrkg"]
-[ext_resource type="Material" uid="uid://cbppcrwjopblc" path="res://textures/Complete/Rock 007.tres" id="2_onrkg"]
-[ext_resource type="Material" uid="uid://bx4app13aohii" path="res://textures/Complete/Paving Stones 152.tres" id="3_hqtel"]
-[ext_resource type="Material" uid="uid://cjj608jmihkok" path="res://textures/Complete/Metal 034.tres" id="4_sweqy"]
+[ext_resource type="Material" uid="uid://cbppcrwjopblc" path="res://textures/00 Complete/Rock 007.tres" id="2_onrkg"]
+[ext_resource type="Material" uid="uid://bx4app13aohii" path="res://textures/00 Complete/Paving Stones 152.tres" id="3_hqtel"]
+[ext_resource type="Material" uid="uid://cjj608jmihkok" path="res://textures/00 Complete/Metal 034.tres" id="4_sweqy"]
 [ext_resource type="Script" uid="uid://c6y0kjvijk8sq" path="res://scrollspring.gd" id="5_sweqy"]
 [ext_resource type="AudioStream" uid="uid://daummjh2sf5po" path="res://sfx/rock.mp3" id="6_1jxqw"]
 [ext_resource type="Script" uid="uid://bnjts4sf47fwl" path="res://hit_sfx.gd" id="6_2hs0m"]
@@ -12,13 +12,16 @@
 height = 2.5
 
 [sub_resource type="SphereMesh" id="SphereMesh_nqi14"]
-radial_segments = 32
+radial_segments = 16
+rings = 16
 
 [sub_resource type="SphereMesh" id="SphereMesh_sh265"]
-radial_segments = 10
-rings = 10
+radial_segments = 8
+rings = 4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_7qj2x"]
+radial_segments = 16
+rings = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_44j8r"]
 
@@ -60,9 +63,14 @@ spring_length = 5.0
 script = ExtResource("5_sweqy")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=2016935331]
+doppler_tracking = 2
+fov = 85.0
 
 [node name="Hit SFX" type="AudioStreamPlayer3D" parent="." unique_id=781730272 node_paths=PackedStringArray("playernode")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 stream = ExtResource("6_1jxqw")
+max_polyphony = 5
+bus = &"Echo"
+doppler_tracking = 2
 script = ExtResource("6_2hs0m")
 playernode = NodePath("..")

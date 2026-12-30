@@ -14,6 +14,7 @@ config/name="Rollander"
 run/main_scene="uid://bw3b8rtr3uv7y"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60
+run/low_processor_mode=true
 config/icon="res://icon.svg"
 
 [display]

@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bjfa3qx7w40hg"]
+
+[ext_resource type="Texture2D" uid="uid://dc4hl0fpswgws" path="res://textures/Paving Stones 153/PavingStones153_2K-JPG_Color.jpg" id="1_tq2ns"]
+[ext_resource type="Texture2D" uid="uid://dpa2d5uq4v3wg" path="res://textures/Paving Stones 153/PavingStones153_2K-JPG_AmbientOcclusion.jpg" id="2_nxq07"]
+[ext_resource type="Texture2D" uid="uid://bbf6ag28mhuml" path="res://textures/Paving Stones 153/PavingStones153_2K-JPG_Displacement.jpg" id="3_mx5lr"]
+[ext_resource type="Texture2D" uid="uid://djvysmcvfu1js" path="res://textures/Paving Stones 153/PavingStones153_2K-JPG_NormalGL.jpg" id="4_y8ife"]
+[ext_resource type="Texture2D" uid="uid://h1rifjmrqxnq" path="res://textures/Paving Stones 153/PavingStones153_2K-JPG_Roughness.jpg" id="5_rr80u"]
+
+[resource]
+albedo_texture = ExtResource("1_tq2ns")
+roughness_texture = ExtResource("5_rr80u")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("4_y8ife")
+ao_enabled = true
+ao_texture = ExtResource("2_nxq07")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("3_mx5lr")
+uv1_scale = Vector3(0.37, 0.37, 0.37)
+uv1_triplanar = true
